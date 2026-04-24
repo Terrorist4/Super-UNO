@@ -64,8 +64,16 @@ public class Partida {
                 potTirar = jugadorActiu.potTirarCarta(pilo);
             }
         }
+
         Carta cartaTirada = UI.demanarCarta(jugadorActiu, pilo);
         jugadorActiu.tirarCarta(cartaTirada,pilo);
+
+        boolean Cartaigual = jugadorActiu.CartaIgual(pilo);
+        if(Cartaigual){
+            System.out.println("LA TEU MAREEEEEEEEEEEEEEEE");
+            cartaTirada = UI.demanarCarta(jugadorActiu, pilo);
+            jugadorActiu.tirarCarta(cartaTirada,pilo);
+        }
 
         if (jugadorActiu.nombreDeCartes() <= 0) {
             return true;

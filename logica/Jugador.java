@@ -31,10 +31,24 @@ public class Jugador {
     }
 
     public boolean potTirarCarta(Pilo pilo) {
+        int cartes_iguals = 0;
         boolean jugadorPotTirar = false;
         Carta ultimaCarta = pilo.consultarCarta();
         for (Carta carta : cartes) {
             if (ultimaCarta.sonCartesCompatibles(carta)){
+                jugadorPotTirar = true;
+            }
+        }
+        return jugadorPotTirar;
+    }
+    public boolean CartaIgual(Pilo pilo){
+        
+        boolean jugadorPotTirar = false;
+
+        Carta ultimaCarta = pilo.consultarCarta();
+        for (Carta carta : cartes) {
+            if (ultimaCarta.sonCartesIguals(carta)){
+                System.out.println("S'HA ACTIVAT EL CARTA IGUAL SOMIIIIIIIIII");
                 jugadorPotTirar = true;
             }
         }

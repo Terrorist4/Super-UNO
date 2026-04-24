@@ -17,6 +17,8 @@ public abstract class Carta {
         Incolor
     }
 
+
+
     public String getSimbol() {return simbol;}
     public Color getColor() {return color;}
 
@@ -28,6 +30,20 @@ public abstract class Carta {
         boolean numerosIguals = Objects.equals(simbol, carta.getSimbol());
 
         return colorsIguals || numerosIguals;
+    }
+
+    public boolean sonCartesIguals(Carta carta) {
+
+        boolean sonIguals = false;
+        boolean colorsIguals = color == carta.getColor();
+        if (color == Color.Incolor || carta.getColor() == Color.Incolor) {
+            colorsIguals = true;
+        }
+
+        boolean numerosIguals = Objects.equals(simbol, carta.getSimbol());
+
+        if(colorsIguals && numerosIguals) sonIguals = true;
+        return sonIguals;
     }
 
     public void accio() {}
