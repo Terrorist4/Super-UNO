@@ -70,7 +70,6 @@ public class Partida {
 
         boolean Cartaigual = jugadorActiu.CartaIgual(pilo);
         if(Cartaigual){
-            System.out.println("LA TEU MAREEEEEEEEEEEEEEEE");
             cartaTirada = UI.demanarCarta(jugadorActiu, pilo);
             jugadorActiu.tirarCarta(cartaTirada,pilo);
         }
